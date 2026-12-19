@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<title>Motorsport Hub</title>
+<meta name="claude:search" content="Motorsport Hub is a dark racing calendar dashboard in Polish. It shows the next race with a countdown, upcoming event cards, a monthly calendar and filters for F1, WEC, IMSA, GT World Challenge, DTM, ELMS, IndyCar, Formula E, NASCAR and MotoGP. All events are demo data. Similar to a race schedule app.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Barlow:wght@400;500;600&display=swap">
+<style>
+:root{--bg:#121214;--panel:#1b1b1f;--panel2:#232328;--line:#2f2f36;--text:#f2f2f4;--mute:#9a9aa6;--red:#e10600;--red2:#ff3b30;color-scheme:dark;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*,*::before,*::after{box-sizing:inherit}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--text);font:400 16px/1.5 Barlow,system-ui,-apple-system,"Segoe UI",sans-serif}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible{outline:2px solid var(--red2);outline-offset:2px}
+.wrap{max-width:1120px;margin:0 auto;padding:0 16px 48px}
+.demo{background:var(--red);color:#fff;text-align:center;font-weight:600;font-size:14px;padding:6px 12px}
+header{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:18px 0}
+.logo{font:800 28px/1 "Barlow Condensed",Impact,sans-serif;letter-spacing:.5px;display:flex;align-items:center;gap:10px}
+.logo i{display:block;width:10px;height:26px;background:var(--red);transform:skewX(-18deg)}
+.tz{color:var(--mute);font-size:14px}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:4px 0 14px;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;border:1px solid var(--line);background:var(--panel);border-radius:999px;padding:7px 14px;font-weight:500;font-size:14px;display:flex;align-items:center;gap:8px;min-height:38px}
+.chip b{width:9px;height:9px;border-radius:50%;display:block}
+.chip[aria-pressed=true]{background:var(--red);border-color:var(--red);color:#fff}
+.chip[aria-pressed=true] b{box-shadow:0 0 0 2px rgba(255,255,255,.7)}
+.chip.all{font-weight:600}
+.hero{position:relative;background:linear-gradient(115deg,#2a0b0b 0%,var(--panel) 55%);border:1px solid var(--line);border-left:6px solid var(--red);border-radius:6px;padding:22px 20px;overflow:hidden;margin-bottom:22px}
+.hero::after{content:"";position:absolute;right:-40px;top:-20px;bottom:-20px;width:140px;background:repeating-linear-gradient(135deg,rgba(255,255,255,.05) 0 14px,transparent 14px 28px);transform:skewX(-18deg)}
+.hero h2{font:800 clamp(34px,7vw,60px)/1 "Barlow Condensed",Impact,sans-serif;margin:6px 0 4px;max-width:80%}
+.hero .meta{color:var(--mute)}
+.count{display:flex;gap:18px;margin-top:18px;position:relative;z-index:1}
+.count div{min-width:58px}
+.count strong{display:block;font:800 40px/1 "Barlow Condensed",Impact,sans-serif;font-variant-numeric:tabular-nums}
+.count span{color:var(--mute);font-size:13px}
+.tag{display:inline-flex;align-items:center;gap:7px;font-weight:600;font-size:14px}
+.tag b{width:10px;height:10px;border-radius:2px;display:block}
+.grid{display:grid;grid-template-columns:1fr;gap:22px}
+@media(min-width:900px){.grid{grid-template-columns:minmax(0,1fr) 400px;align-items:start}}
+h3{font:700 24px/1.1 "Barlow Condensed",Impact,sans-serif;margin:0 0 12px}
+.list{display:grid;gap:10px}
+.card{display:grid;grid-template-columns:64px 1fr auto;gap:14px;align-items:center;background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:12px 14px;position:relative;overflow:hidden;text-align:left;width:100%}
+.card::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--c)}
+.date{text-align:center;line-height:1}
+.date strong{display:block;font:800 32px/1 "Barlow Condensed",Impact,sans-serif}
+.date span{color:var(--mute);font-size:13px}
+.card h4{margin:2px 0 2px;font-size:17px;font-weight:600;line-height:1.25}
+.card .sub{color:var(--mute);font-size:14px}
+.time{font:700 24px/1 "Barlow Condensed",Impact,sans-serif;text-align:right;font-variant-numeric:tabular-nums}
+.time small{display:block;color:var(--mute);font:500 12px Barlow,sans-serif;margin-top:3px}
+.demotag{display:inline-block;border:1px solid var(--red);color:var(--red2);border-radius:3px;font-size:11px;font-weight:600;padding:0 5px;margin-left:6px;vertical-align:middle}
+.cal{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:14px}
+.calhead{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
+.calhead h3{margin:0;text-transform:capitalize}
+.nav{display:flex;gap:6px}
+.nav button{width:40px;height:40px;border-radius:6px;border:1px solid var(--line);background:var(--panel2);font-size:18px}
+.dow,.days{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}
+.dow span{text-align:center;color:var(--mute);font-size:12px;padding-bottom:4px}
+.day{aspect-ratio:1/1;border:1px solid transparent;background:var(--panel2);border-radius:5px;padding:4px;display:flex;flex-direction:column;justify-content:space-between;align-items:flex-start;font-size:13px;font-weight:500;min-height:44px}
+.day.out{opacity:.3}
+.day.today{border-color:var(--red)}
+.day.sel{background:var(--red);color:#fff}
+.dots{display:flex;gap:3px;flex-wrap:wrap}
+.dots b{width:7px;height:7px;border-radius:50%;display:block}
+.sel .dots b{outline:1px solid #fff}
+.picked{margin-top:14px;display:grid;gap:8px}
+.picked .card{grid-template-columns:1fr auto;padding:10px 12px}
+.empty{color:var(--mute);padding:14px;border:1px dashed var(--line);border-radius:6px}
+footer{color:var(--mute);font-size:13px;margin-top:28px}
+</style>
+</head>
+<body>
+<div class="demo">Dane demonstracyjne. Wydarzenia i godziny są przykładowe i nie pochodzą z oficjalnych kalendarzy.</div>
+<div id="root" class="wrap"></div>
+<script>addEventListener("error",function(e){var r=document.getElementById("root");if(r&&!r.children.length)r.innerHTML='<div style="padding:24px;color:#f2f2f4">Nie udało się uruchomić aplikacji ('+(e.message||"nie załadowano biblioteki React")+'). Odśwież stronę.</div>'},true)</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/react/18.3.1/umd/react.production.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/react-dom/18.3.1/umd/react-dom.production.min.js"></script>
+<script>
+const {useState,useMemo,useEffect}=React, h=React.createElement;
+const SERIES=[["F1","#e10600"],["WEC","#2f80ed"],["IMSA","#f2c94c"],["GT World Challenge","#f2994a"],["DTM","#9b51e0"],["ELMS","#27ae60"],["IndyCar","#eb5757"],["Formula E","#2dd4d4"],["NASCAR","#d4d4d8"],["MotoGP","#ff7ab8"]];
+const COLOR=Object.fromEntries(SERIES);
+const sd=new Date();sd.setHours(0,0,0,0);
+// [dni od dziś, godzina, minuta, seria, nazwa, tor, sesje]
+const RAW=[
+[1,14,0,"Formula E","Przykładowy E-Prix Nocny","Tor miejski A","Kwalifikacje 12:00"],
+[2,16,30,"IMSA","Przykładowe 6 Godzin","Tor wyścigowy B","Kwalifikacje poprzedniego dnia"],
+[4,13,0,"GT World Challenge","Przykładowy Sprint Cup","Circuit C","Kwalifikacje 10:15"],
+[6,15,0,"F1","Przykładowe Grand Prix Zimowe","Tor D","Kwalifikacje 16:00"],
+[7,14,0,"MotoGP","Przykładowe Grand Prix Motocykli","Circuit E","Sprint 15:00"],
+[9,20,0,"NASCAR","Przykładowy Wyścig Pod Światłami","Owal F","Kwalifikacje 18:30"],
+[11,12,0,"WEC","Przykładowe 8 Godzin Endurance","Tor G","Hyperpole 09:30"],
+[13,15,30,"DTM","Przykładowa Runda DTM","Ring H","Kwalifikacje 11:00"],
+[15,18,0,"IndyCar","Przykładowe Indy 200","Tor I","Kwalifikacje 16:45"],
+[17,14,0,"ELMS","Przykładowe 4 Godziny","Circuit J","Kwalifikacje 10:00"],
+[19,16,0,"Formula E","Przykładowy E-Prix Podwójny","Tor miejski K","Kwalifikacje 13:40"],
+[22,15,0,"F1","Przykładowe Grand Prix Wiosenne","Tor L","Kwalifikacje 16:00"],
+[24,13,30,"MotoGP","Przykładowe Grand Prix Pustyni","Circuit M","Sprint 15:00"],
+[27,21,0,"IMSA","Przykładowe 12 Godzin","Tor N","Kwalifikacje 17:30"],
+[30,14,30,"GT World Challenge","Przykładowy Endurance Cup","Circuit O","Kwalifikacje 10:50"],
+[34,19,0,"NASCAR","Przykładowa Runda Super Speedway","Owal P","Kwalifikacje 17:00"]
+];
+const EVENTS=RAW.map(([d,hh,mm,s,n,t,q],i)=>{const dt=new Date(sd);dt.setDate(dt.getDate()+d);dt.setHours(hh,mm);return{id:i,dt,s,n,t,q}}).sort((a,b)=>a.dt-b.dt);
+const same=(a,b)=>a.getFullYear()==b.getFullYear()&&a.getMonth()==b.getMonth()&&a.getDate()==b.getDate();
+const hm=d=>d.toLocaleTimeString("pl-PL",{hour:"2-digit",minute:"2-digit"});
+const dayName=d=>d.toLocaleDateString("pl-PL",{weekday:"short"});
+const full=d=>d.toLocaleDateString("pl-PL",{weekday:"long",day:"numeric",month:"long"});
+
+function Card({e,onClick}){
+ return h("button",{className:"card",style:{"--c":COLOR[e.s]},onClick,"aria-label":e.n+", "+full(e.dt)},
+  h("div",{className:"date"},h("strong",null,e.dt.getDate()),h("span",null,dayName(e.dt))),
+  h("div",null,h("span",{className:"tag"},h("b",{style:{background:COLOR[e.s]}}),e.s,h("span",{className:"demotag"},"DEMO")),h("h4",null,e.n),h("div",{className:"sub"},e.t+". "+e.q)),
+  h("div",{className:"time"},hm(e.dt),h("small",null,"czas polski")));
+}
+function Countdown({to}){
+ const [now,setNow]=useState(Date.now());
+ useEffect(()=>{const t=setInterval(()=>setNow(Date.now()),1000);return()=>clearInterval(t)},[]);
+ let s=Math.max(0,Math.floor((to-now)/1000));
+ const parts=[["dni",Math.floor(s/86400)],["godz.",Math.floor(s%86400/3600)],["min",Math.floor(s%3600/60)],["sek.",s%60]];
+ return h("div",{className:"count"},parts.map(([l,v])=>h("div",{key:l},h("strong",null,String(v).padStart(2,"0")),h("span",null,l))));
+}
+function App(){
+ const [active,setActive]=useState(new Set());
+ const [month,setMonth]=useState(new Date(sd.getFullYear(),sd.getMonth(),1));
+ const [sel,setSel]=useState(new Date(sd));
+ const toggle=s=>{const n=new Set(active);n.has(s)?n.delete(s):n.add(s);setActive(n)};
+ const shown=useMemo(()=>EVENTS.filter(e=>!active.size||active.has(e.s)),[active]);
+ const upcoming=shown.filter(e=>e.dt>=new Date());
+ const next=upcoming[0];
+ const first=(month.getDay()+6)%7;
+ const cells=[];for(let i=0;i<42;i++){const d=new Date(month.getFullYear(),month.getMonth(),1-first+i);cells.push(d)}
+ const picked=shown.filter(e=>same(e.dt,sel));
+ const mv=n=>setMonth(new Date(month.getFullYear(),month.getMonth()+n,1));
+ return h(React.Fragment,null,
+  h("header",null,h("div",{className:"logo"},h("i"),"Motorsport Hub"),h("div",{className:"tz"},"Czas: Polska (CET)")),
+  h("div",{className:"chips",role:"group","aria-label":"Filtry serii"},
+   h("button",{className:"chip all","aria-pressed":!active.size,onClick:()=>setActive(new Set())},"Wszystkie"),
+   SERIES.map(([s,c])=>h("button",{key:s,className:"chip","aria-pressed":active.has(s),onClick:()=>toggle(s)},h("b",{style:{background:c}}),s))),
+  next?h("section",{className:"hero","aria-label":"Najbliższy wyścig"},
+    h("span",{className:"tag"},h("b",{style:{background:COLOR[next.s]}}),next.s,h("span",{className:"demotag"},"DEMO")),
+    h("h2",null,next.n),
+    h("div",{className:"meta"},full(next.dt)+", "+hm(next.dt)+" czasu polskiego. "+next.t+". "+next.q),
+    h(Countdown,{to:next.dt.getTime()}))
+   :h("div",{className:"empty"},"Brak nadchodzących wydarzeń dla wybranych serii. Wybierz inne filtry."),
+  h("div",{className:"grid"},
+   h("section",null,h("h3",null,"Najbliższe wyścigi"),
+    h("div",{className:"list"},upcoming.length?upcoming.slice(0,8).map(e=>h(Card,{key:e.id,e,onClick:()=>{setSel(new Date(e.dt));setMonth(new Date(e.dt.getFullYear(),e.dt.getMonth(),1))}})):h("div",{className:"empty"},"Nic do pokazania. Wyłącz część filtrów."))),
+   h("section",{className:"cal","aria-label":"Kalendarz miesięczny"},
+    h("div",{className:"calhead"},h("h3",null,month.toLocaleDateString("pl-PL",{month:"long",year:"numeric"})),
+     h("div",{className:"nav"},h("button",{onClick:()=>mv(-1),"aria-label":"Poprzedni miesiąc"},"‹"),h("button",{onClick:()=>mv(1),"aria-label":"Następny miesiąc"},"›"))),
+    h("div",{className:"dow"},["pn","wt","śr","cz","pt","sb","nd"].map(x=>h("span",{key:x},x))),
+    h("div",{className:"days"},cells.map((d,i)=>{
+     const ev=shown.filter(e=>same(e.dt,d));
+     const cls="day"+(d.getMonth()!=month.getMonth()?" out":"")+(same(d,sd)?" today":"")+(same(d,sel)?" sel":"");
+     return h("button",{key:i,className:cls,onClick:()=>setSel(new Date(d)),"aria-label":d.toLocaleDateString("pl-PL")+(ev.length?", wydarzeń: "+ev.length:"")},
+      h("span",null,d.getDate()),h("span",{className:"dots"},ev.map(e=>h("b",{key:e.id,style:{background:COLOR[e.s]}}))))})),
+    h("div",{className:"picked"},h("h3",{style:{margin:"8px 0 0",fontSize:20}},full(sel)),
+     picked.length?picked.map(e=>h(Card,{key:e.id,e,onClick:()=>{}})):h("div",{className:"empty"},"Brak wyścigów tego dnia.")))),
+  h("footer",null,"Wersja demonstracyjna. Następny krok to podłączenie prawdziwych kalendarzy, transmisji w Polsce i powiadomień."));
+}
+ReactDOM.createRoot(document.getElementById("root")).render(h(App));
+</script>
+</body>
+</html>
